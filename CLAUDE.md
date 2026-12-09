@@ -8,16 +8,15 @@ Co i dlaczego zostało zrobione: [docs/HISTORIA.md](docs/HISTORIA.md).
 
 Ten folder (`Desktop\aplikacja-firma`) to kopia aplikacji technika ze znacznika `przed-druga-aplikacja`,
 rozwijana według planu rozwoju (callcenter, role, wiele regionów).
-**Decyzja użytkownika: druga aplikacja jest całkowicie niezależna, na INNYCH kontach** (GitHub, Supabase, Google Cloud).
+**Decyzja użytkownika: druga aplikacja jest całkowicie niezależna, na INNYCH kontach** (GitHub, Supabase). Google Cloud nie jest potrzebne.
 **Obecna aplikacja, z której technicy korzystają na co dzień, ma być nietknięta:**
 
 - Obecna: folder `Desktop\aplikacja`, konto GitHub `mariana1112`, repozytorium `ddd-firma`, adres
   mariana1112.github.io/ddd-firma, produkcyjny projekt Supabase `srvhgpjknacwjormhdif`, klucz Google z projektu
   „pogromcy-insektow”. **Z tego folderu nie używaj żadnego z nich: nie łącz się, nie wdrażaj migracji ani funkcji,
   nie wysyłaj kodu, nie wpisuj ich kluczy.** Zdalne `obecna` służy tylko do pobierania poprawek (wysyłanie zablokowane).
-- Nowa: nowe konto GitHub, nowe repozytorium, nowe konto i projekt Supabase, nowy projekt Google Cloud
-  (zakłada je użytkownik). Adres i klucz publiczny Supabase oraz klucz Google (`VITE_GOOGLE_PLACES_KEY`) trafiają
-  do Variables nowego repozytorium i do `.env.local` tego folderu.
+- Nowa: nowe konto GitHub, nowe repozytorium, nowe konto i projekt Supabase (zakłada je użytkownik).
+  Adres i klucz publiczny Supabase trafiają do Variables nowego repozytorium i do `.env.local` tego folderu.
 - Linki w wiadomościach do techników i w kodach dostępu biorą adres ze strony (`window.location`), więc nie ma tu
   wpisanego na stałe adresu żadnego konta.
 - Baza w telefonie nazywa się `pogromcy-firma`, logowanie `pogromcy-firma-auth`, a klucze w pamięci mają przedrostek
@@ -55,7 +54,9 @@ rozwijana według planu rozwoju (callcenter, role, wiele regionów).
 - Adres serwera i klucz publiczny: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
   Lokalnie w `.env.local` (nie commitować), na GitHubie w Settings → Variables repozytorium. Workflow sprawdza je przed budową.
 - Publikacja: push na `main` → GitHub Actions (testy → build → GitHub Pages).
-- Klucz Google Places jest wbudowany w `src/data/places.ts` i ograniczony do domeny strony.
+- Podpowiedzi adresów: **bez Google**. W obecnej aplikacji Google Places jest wyłączone, a konto rozliczeniowe Google
+  zamknięte (9.12.2026), bo użytkownik nie chce ryzyka kosztów. Tutaj `src/data/places.ts` nadal ma stary kod Google
+  ze zmienną `VITE_GOOGLE_PLACES_KEY`. Zastąp go Photonem (zadanie w „Plan rozwoju” niżej), nie konfiguruj Google.
 
 ## Polecenia
 
@@ -97,3 +98,15 @@ Obserwowanie publikacji: `"/c/Program Files/GitHub CLI/gh.exe" run watch`.
 Plan wdrożenia dla całej firmy (ok. 23 osoby, callcenter, role, wiele regionów):
 https://claude.ai/artifact/37d7t9YmF8z1cv1GPLAa8V. To był wstęp do rozmowy.
 Niczego z niego nie wprowadzaj bez wyraźnej decyzji użytkownika.
+
+### Decyzje już podjęte dla tej wersji
+
+- **Podpowiedzi adresów z Photona (OpenStreetMap), nie z Google** (decyzja z 9.12.2026: „tę drugą alternatywę,
+  nie od Google”). Photon udostępnia firma komoot: https://photon.komoot.io/api/?q=…&lang=pl,
+  z ograniczeniem do Polski (bbox albo `osm_tag`/`layer`) i preferencją okolicy (`lat`, `lon` bazy technika).
+  Jest darmowy, bez konta, karty i klucza, więc nie ma ryzyka kosztów.
+  - Uczciwe użycie: zapytanie po przerwie w pisaniu (debounce ok. 500–1000 ms), od 3 znaków, wyniki zapamiętane.
+  - Do Photona trafia tylko wpisany fragment adresu, bez danych klienta. Napisz to przy polu.
+  - Wybór podpowiedzi wpisuje ulicę, numer, kod, miejscowość i dokładny punkt (`coordinates`), jak wcześniej Google.
+  - OpenStreetMap ma słabsze numery domów na wsiach: zostaw ręczne wpisywanie i wklejanie linku z Map Google.
+  - Przed wdrożeniem pokaż użytkownikowi podgląd.
