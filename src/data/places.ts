@@ -9,13 +9,14 @@ import type { LatLng } from './geo';
 const API = 'https://places.googleapis.com/v1';
 
 /**
- * Klucz firmy wbudowany w aplikację (projekt Google Cloud „pogromcy-insektow”). Działa tylko ze strony aplikacji
- * (ograniczenie klucza do mariana1112.github.io) i tylko dla Places API (New). Klucz wpisany w Ustawieniach ma
- * pierwszeństwo.
+ * Klucz Google Places tej wersji: zmienna `VITE_GOOGLE_PLACES_KEY` (Variables repozytorium albo `.env.local`), z osobnego
+ * projektu Google Cloud na koncie tej wersji, ograniczony do jej adresu strony i do Places API (New).
+ * Nie wpisuj tu klucza obecnej aplikacji (ddd-firma). Klucz wpisany w Ustawieniach ma pierwszeństwo. Bez klucza
+ * podpowiedzi adresów są wyłączone, a reszta aplikacji działa.
  */
-export const BUILT_IN_PLACES_KEY = 'AIzaSyAKF5S6_l5Pd-Li8OPb4L5JEWt8Mif5nGs';
+export const BUILT_IN_PLACES_KEY = ((import.meta.env.VITE_GOOGLE_PLACES_KEY as string | undefined) ?? '').trim();
 
-/** Klucz do podpowiedzi: z Ustawień (dane firmy), a bez niego wbudowany. */
+/** Klucz do podpowiedzi: z Ustawień (dane firmy), a bez niego z konfiguracji budowy. */
 export const placesKey = (fromSettings: string | undefined) => fromSettings?.trim() || BUILT_IN_PLACES_KEY;
 
 export interface AddressSuggestion {

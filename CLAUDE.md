@@ -6,18 +6,23 @@ Co i dlaczego zostało zrobione: [docs/HISTORIA.md](docs/HISTORIA.md).
 
 ## To jest DRUGA aplikacja: wersja dla całej firmy
 
-Ten folder (`Desktop\aplikacja-firma`, repozytorium `mariana1112/pogromcy-firma`) to kopia aplikacji technika
-ze znacznika `przed-druga-aplikacja`, rozwijana według planu rozwoju (callcenter, role, wiele regionów).
+Ten folder (`Desktop\aplikacja-firma`) to kopia aplikacji technika ze znacznika `przed-druga-aplikacja`,
+rozwijana według planu rozwoju (callcenter, role, wiele regionów).
+**Decyzja użytkownika: druga aplikacja jest całkowicie niezależna, na INNYCH kontach** (GitHub, Supabase, Google Cloud).
 **Obecna aplikacja, z której technicy korzystają na co dzień, ma być nietknięta:**
 
-- Obecna: folder `Desktop\aplikacja`, repozytorium `mariana1112/ddd-firma`, adres mariana1112.github.io/ddd-firma,
-  produkcyjny projekt Supabase `srvhgpjknacwjormhdif`. **Z tego folderu nie łącz się z nim, nie wdrażaj tam migracji
-  ani funkcji, nie wysyłaj tam kodu.** Zdalne `obecna` służy tylko do pobierania poprawek (wysyłanie jest zablokowane).
-- Nowa: adres mariana1112.github.io/pogromcy-firma, **osobny projekt Supabase** (zakłada go użytkownik), jego adres
-  i klucz publiczny w Variables repozytorium `pogromcy-firma` i w `.env.local` tego folderu.
-- Obie strony są pod tym samym adresem mariana1112.github.io, więc dzielą pamięć przeglądarki w telefonie.
-  Dlatego tutaj baza w telefonie nazywa się `pogromcy-firma`, logowanie `pogromcy-firma-auth`, a klucze w pamięci
-  mają przedrostek `pf:`/`pf-` (w obecnej `ddd-firma`, `ddd:`/`ddd-`). **Nie wracaj do starych nazw.**
+- Obecna: folder `Desktop\aplikacja`, konto GitHub `mariana1112`, repozytorium `ddd-firma`, adres
+  mariana1112.github.io/ddd-firma, produkcyjny projekt Supabase `srvhgpjknacwjormhdif`, klucz Google z projektu
+  „pogromcy-insektow”. **Z tego folderu nie używaj żadnego z nich: nie łącz się, nie wdrażaj migracji ani funkcji,
+  nie wysyłaj kodu, nie wpisuj ich kluczy.** Zdalne `obecna` służy tylko do pobierania poprawek (wysyłanie zablokowane).
+- Nowa: nowe konto GitHub, nowe repozytorium, nowe konto i projekt Supabase, nowy projekt Google Cloud
+  (zakłada je użytkownik). Adres i klucz publiczny Supabase oraz klucz Google (`VITE_GOOGLE_PLACES_KEY`) trafiają
+  do Variables nowego repozytorium i do `.env.local` tego folderu.
+- Linki w wiadomościach do techników i w kodach dostępu biorą adres ze strony (`window.location`), więc nie ma tu
+  wpisanego na stałe adresu żadnego konta.
+- Baza w telefonie nazywa się `pogromcy-firma`, logowanie `pogromcy-firma-auth`, a klucze w pamięci mają przedrostek
+  `pf:`/`pf-` (w obecnej `ddd-firma`, `ddd:`/`ddd-`). Dzięki temu obie wersje nie mieszają danych nawet pod jednym
+  adresem. **Nie wracaj do starych nazw.**
   Format kopii zapasowej (`ddd-firma-backup`) zostaje ten sam, żeby dało się przenieść dane z obecnej aplikacji.
 - Podgląd na innych portach niż obecna (5183, 5184, 4183), żeby obie mogły działać naraz.
 - Poprawkę z obecnej aplikacji przenosisz tak: `git fetch obecna` i `git cherry-pick <commit>`.

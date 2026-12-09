@@ -527,7 +527,6 @@ function SubstitutionsSection(props: { state: SyncState; regions: RegionRef[] })
 
 // ---------- Kody weryfikacyjne ----------
 
-const APP_URL = 'https://mariana1112.github.io/pogromcy-firma/';
 const ADMIN_TARGET = 'admin';
 const ACCOUNTANT_TARGET = 'ksiegowa';
 
@@ -625,7 +624,7 @@ function CodesSection(props: { state: SyncState; regions: RegionRef[]; fixedRegi
           code,
           text: [
             `${COMPANY_NAME}: kod do aplikacji (${where}).`,
-            `1. Otwórz ${APP_URL} (iPhone: Safari → Udostępnij → Do ekranu początkowego).`,
+            `1. Otwórz ${appUrl()} (iPhone: Safari → Udostępnij → Do ekranu początkowego).`,
             '2. Nie masz konta: „Załóż konto”, wpisz imię, swój e-mail, hasło i kod.',
             '   Masz konto: zaloguj się i wpisz kod.',
             `Kod: ${code}`,

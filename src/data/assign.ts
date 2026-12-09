@@ -23,7 +23,8 @@ export async function assignVisit(visitId: string, person: Person | null): Promi
   );
 }
 
-const APP_URL = 'https://mariana1112.github.io/pogromcy-firma/';
+/** Adres tej aplikacji brany ze strony, na której działa: działa na każdym koncie GitHuba i domenie bez zmian w kodzie. */
+const appUrl = () => (typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}`);
 
 /**
  * Wiadomość do technika (WhatsApp, SMS): termin, adres, co robimy, telefon klienta i link do zabiegu w aplikacji. Technik z innego regionu (`outside`) nie otworzy zlecenia w swojej aplikacji,
@@ -43,7 +44,7 @@ export function assignmentText(order: Order, visit: Visit, name: string, outside
     order.description.trim() && `Opis: ${order.description.trim()}`,
     outside && order.access?.trim() && `Jak dotrzeć: ${order.access.trim()}`,
     outside && order.mapsLink?.trim() && `Mapa: ${order.mapsLink.trim()}`,
-    !outside && `Szczegóły w aplikacji: ${APP_URL}#/zabieg/${visit.id}`,
+    !outside && `Szczegóły w aplikacji: ${appUrl()}#/zabieg/${visit.id}`,
   ]
     .filter(Boolean)
     .join('\n');

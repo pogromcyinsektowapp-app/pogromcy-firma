@@ -226,7 +226,7 @@ a kod w e-mailu wymaga własnego serwera poczty (SMTP). Link z e-maila służy t
 
 ## Instalacja na iPhonie
 
-Adres aplikacji: **https://mariana1112.github.io/pogromcy-firma/**
+Adres aplikacji: strona GitHub Pages nowego konta (ustalimy po jego założeniu).
 
 iOS instaluje PWA i uruchamia tryb offline tylko ze strony HTTPS, dlatego aplikacja jest opublikowana na GitHub Pages.
 Każdy push na `main` uruchamia `.github/workflows/deploy.yml`: testy, build i publikację. Gdy testy nie przejdą,
