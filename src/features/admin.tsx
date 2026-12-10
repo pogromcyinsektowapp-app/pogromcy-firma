@@ -1082,6 +1082,10 @@ export function AdminPage() {
         <Row to="/admin/bezpieczenstwo" icon="gear" title="Login i hasło" sub="Zmiana e-maila i hasła konta admina" />
         <Row to="/konto" icon="users" title="Konto admina" sub="Synchronizacja i regiony tego telefonu" />
       </Group>
+
+      <Group title="Testowanie">
+        <Row to="/admin/testowe" icon="plus" title="Zlecenia testowe" sub="Losowe zlecenia do sprawdzania aplikacji" />
+      </Group>
     </Page>
   );
 }

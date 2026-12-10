@@ -291,6 +291,8 @@ export interface Order extends BaseRecord {
   accountingProblem?: boolean;
   /** Kiedy księgowa zamknęła zlecenie (wszystko zrobione); brak: do zrobienia. */
   accountingClosedAt?: string | null;
+  /** Zlecenie testowe z generatora w panelu admina (znacznik TEST, usuwane jednym przyciskiem). */
+  test?: boolean;
 }
 
 /** Prośba o usunięcie zlecenia: kto, kiedy, dlaczego i co zdecydował admin. */

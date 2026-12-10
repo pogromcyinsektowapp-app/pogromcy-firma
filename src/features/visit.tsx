@@ -1528,6 +1528,7 @@ export function VisitPage() {
           <div className="hero-badges">
             <VisitBadge visit={visit} />
             {order.pink && <PinkBadge />}
+            {order.test && <Badge tone="warn">TEST</Badge>}
           </div>
           <ClientHeading order={order} />
           <AddressBlock order={order} />

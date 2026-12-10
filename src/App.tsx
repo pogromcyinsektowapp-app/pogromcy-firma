@@ -22,6 +22,7 @@ import { ChatButton, ChatPage, NotificationBell, NotificationsPage } from './fea
 import { VisitPage } from './features/visit';
 import { RegionPage } from './features/regions';
 import { PastOrderPage } from './features/past-order';
+import { TestOrdersPage } from './features/test-orders';
 import { ClientPage } from './features/client';
 import { FeedbackProvider } from './ui/feedback';
 import { PullToRefresh } from './ui/pull-refresh';
@@ -154,6 +155,7 @@ function AppRoutes() {
       <Route path="/admin/bezpieczenstwo" element={<AdminSecurityPage />} />
       <Route path="/admin/technik/:id" element={<AdminTechnicianPage />} />
       <Route path="/admin/stare-zlecenie" element={<PastOrderPage />} />
+      <Route path="/admin/testowe" element={<TestOrdersPage />} />
       <Route path="/admin/odzyskiwanie" element={<AdminRecoveryPage />} />
       <Route path="/admin/zlecenia" element={<AdminScoped><OrdersPage /></AdminScoped>} />
       <Route path="/admin/kalendarz" element={<AdminScoped><CalendarPage /></AdminScoped>} />

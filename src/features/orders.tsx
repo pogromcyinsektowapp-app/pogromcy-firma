@@ -341,6 +341,7 @@ export function VisitListRow({ order, visit, today }: { order: Order; visit: Vis
       trailing={
         <span className="row-end">
           {order.pink && <PinkBadge />}
+          {order.test && <Badge tone="warn">TEST</Badge>}
           <VisitBadge visit={visit} />
         </span>
       }
@@ -406,6 +407,7 @@ export function OrderRow({ order, visits: list, today }: { order: Order; visits:
       trailing={
         <span className="row-end">
           {order.pink && <PinkBadge />}
+          {order.test && <Badge tone="warn">TEST</Badge>}
           {current && <VisitBadge visit={current} />}
         </span>
       }
@@ -589,6 +591,7 @@ export function OrderDetailPage() {
       <div className="job-hero">
         <div className="hero-badges">
           {order.pink && <PinkBadge />}
+          {order.test && <Badge tone="warn">TEST</Badge>}
           {order.closed && <Badge tone="ok">Zakończone</Badge>}
         </div>
         <ClientHeading order={order} />
