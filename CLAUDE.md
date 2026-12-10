@@ -107,6 +107,21 @@ Plan wdrożenia dla całej firmy (ok. 23 osoby, callcenter, role, wiele regionó
 https://claude.ai/artifact/37d7t9YmF8z1cv1GPLAa8V. To był wstęp do rozmowy.
 Niczego z niego nie wprowadzaj bez wyraźnej decyzji użytkownika.
 
+### Linki (przypięte w claude.ai, skróty na Pulpicie użytkownika)
+
+- Aplikacja firmy: https://pogromcyinsektowapp-app.github.io/pogromcy-firma/
+- Plan rozwoju: https://claude.ai/artifact/37d7t9YmF8z1cv1GPLAa8V
+- Tablica ról „Kto co robi w aplikacji firmy” (Whiteboard, slug `2737e18d-ce38-408d-bd24-7f3d629c1b64`):
+  https://claude.ai/artifact/5qtKQj8CyMpzDeCLM7Yh4X. Użytkownik przeciąga kafelki uprawnień do ról i pisze
+  „tablica gotowa”: wtedy odczytaj układ (`db_list elements`, pozycje kafelków wobec pól ról) i pytania na dole
+  (szara podpowiedź = odpowiedź niewpisana), a potem pokaż podgląd zmian ról w aplikacji.
+
+### Role (decyzja z 10.12.2026)
+
+Technik, szef (dwie osoby, główni całej firmy), admin aplikacji (manager), księgowa, callcenter.
+Kierownika regionu nie ma. Kod zna dziś tylko `owner`/`technik`/`ksiegowosc`, więc szef, manager i callcenter
+to nowe role: kto co może, wynika z tablicy ról.
+
 ### Decyzje już podjęte dla tej wersji
 
 - **Podpowiedzi adresów z Photona (OpenStreetMap), nie z Google** (decyzja z 9.12.2026: „tę drugą alternatywę,
