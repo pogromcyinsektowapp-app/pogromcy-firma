@@ -110,3 +110,14 @@ Niczego z niego nie wprowadzaj bez wyraźnej decyzji użytkownika.
   - Wybór podpowiedzi wpisuje ulicę, numer, kod, miejscowość i dokładny punkt (`coordinates`), jak wcześniej Google.
   - OpenStreetMap ma słabsze numery domów na wsiach: zostaw ręczne wpisywanie i wklejanie linku z Map Google.
   - Przed wdrożeniem pokaż użytkownikowi podgląd.
+- **Przenoszenie danych między aplikacjami (tylko admin)**, decyzja z 10.12.2026. W obecnej aplikacji jest już
+  (commit `6f8483e` w ddd-firma): Kopie zapasowe → „Przenoszenie danych”. Daje zapis pliku do tej wersji i wgrywanie
+  pliku z tej wersji z powrotem (scalanie: tylko nowe i nowsze, nic nie znika, migawka, zmiany idą na serwer).
+  Tutaj trzeba:
+  - przenieść ten commit (`git fetch obecna`, `git cherry-pick 6f8483e`) i odwrócić napisy: „Wgraj dane ze starej
+    aplikacji” i „Zabierz dane do starej aplikacji”; widoczne tylko dla roli `owner`;
+  - **pilnować zgodności pliku ze starą aplikacją**: format `ddd-firma-backup`, tabele `orders`, `visits`, `trips`,
+    `attachments` i pozostałe z tymi samymi wymaganymi polami (`id`, `createdAt`, `updatedAt`, `deletedAt`,
+    `orders.number` jako liczba, `visits.orderId`, `seq`, `amount`, `bonus` w groszach). Nowe pola i nowe tabele
+    wolno dodawać, bo stara aplikacja je pomija. Nie zmieniaj nazw ani znaczenia istniejących pól bez osobnego
+    eksportu „dla starej aplikacji”.
