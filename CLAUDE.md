@@ -15,8 +15,16 @@ rozwijana według planu rozwoju (callcenter, role, wiele regionów).
   mariana1112.github.io/ddd-firma, produkcyjny projekt Supabase `srvhgpjknacwjormhdif`, klucz Google z projektu
   „pogromcy-insektow”. **Z tego folderu nie używaj żadnego z nich: nie łącz się, nie wdrażaj migracji ani funkcji,
   nie wysyłaj kodu, nie wpisuj ich kluczy.** Zdalne `obecna` służy tylko do pobierania poprawek (wysyłanie zablokowane).
-- Nowa: nowe konto GitHub, nowe repozytorium, nowe konto i projekt Supabase (zakłada je użytkownik).
-  Adres i klucz publiczny Supabase trafiają do Variables nowego repozytorium i do `.env.local` tego folderu.
+- Nowa (uruchomiona 10.12.2026): konto GitHub `pogromcyinsektowapp-app`, repozytorium `pogromcy-firma`
+  (zdalne `origin`), adres pogromcyinsektowapp-app.github.io/pogromcy-firma, projekt Supabase `pogromcy-firma`
+  (`pupkdddpopwmmezwlnwn`) na nowym koncie Supabase. Adres i klucz publiczny Supabase są w Variables repozytorium
+  i w `.env.local` tego folderu.
+  - Polecenia `gh`, `git push` i `npx supabase` uruchamiaj w terminalu użytkownika (run_in_terminal): tam GitHub
+    i Supabase są zalogowane na nowe konta. Bash sesji Claude widzi starą konfigurację `gh` (konto mariana1112),
+    więc nie wysyłaj nic z Basha.
+  - Migracje: `npx supabase db push --remote` (najpierw `--dry-run`). Funkcje: `npx supabase functions deploy
+    konta mapy --no-verify-jwt --use-api --remote=pupkdddpopwmmezwlnwn` (funkcje same sprawdzają logowanie,
+    a `register` działa przed zalogowaniem). Bez hasła do bazy: wystarcza `npx supabase login`.
 - Linki w wiadomościach do techników i w kodach dostępu biorą adres ze strony (`window.location`), więc nie ma tu
   wpisanego na stałe adresu żadnego konta.
 - Baza w telefonie nazywa się `pogromcy-firma`, logowanie `pogromcy-firma-auth`, a klucze w pamięci mają przedrostek
